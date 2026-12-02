@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TABE Math Levels 13-14 Practice Test</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body {
+            height: 100%;
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f0f4f8 0%, #e3eaf0 100%);
+            color: #2c3e50;
+            line-height: 1.6;
+            padding: 0;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 40px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            overflow: visible;
+        }
+        header {
+            background: linear-gradient(135deg, #1a5276 0%, #2980b9 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        header h1 { font-size: 28px; margin-bottom: 8px; font-weight: 700; }
+        header p { font-size: 15px; opacity: 0.9; }
+        .instructions {
+            background: #eaf2f8;
+            padding: 20px 30px;
+            border-left: 5px solid #1a5276;
+            font-size: 14px;
+            color: #34495e;
+        }
+        .instructions strong { color: #1a5276; }
+        main { flex: 1; padding: 30px; overflow-y: auto; min-height: 0; }
+        .section-header {
+            background: #1a5276;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        .question-card {
+            background: #fff;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 24px;
+            transition: all 0.2s ease;
+            position: relative;
+            page-break-inside: avoid;
+        }
+        .question-card:hover { border-color: #1a5276; box-shadow: 0 4px 12px rgba(26,82,118,0.1); }
+        .q-header { display: flex; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
+        .q-number {
+            background: #1a5276; color: white; padding: 4px 12px;
+            border-radius: 20px; font-size: 12px; font-weight: bold;
+        }
+        .q-points {
+            background: #ecf0f1; color: #7f8c8d; padding: 2px 8px;
+            border-radius: 4px; font-size: 11px; font-weight: bold;
+            margin-left: auto;
+        }
+        .topic-tag {
+            font-size: 11px; font-weight: bold; text-transform: uppercase;
+            padding: 2px 8px; border-radius: 4px;
+        }
+        .topic-algebra { background: #e8f5e9; color: #2e7d32; }
+        .topic-geometry { background: #e3f2fd; color: #1565c0; }
+        .topic-functions { background: #fff3e0; color: #ef6c00; }
+        .topic-trig { background: #fce4ec; color: #c2185b; }
+        .topic-stats { background: #f3e5f5; color: #7b1fa2; }
+        .question-text { font-size: 16px; margin-bottom: 16px; color: #2c3e50; line-height: 1.5; }
+        .formula {
+            display: inline-block;
+            background: #f0f4f8;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-family: 'Courier New', 'Consolas', monospace;
+            font-size: 14px;
+            margin: 4px 2px;
+        }
+        .options { margin-bottom: 16px; }
+        .options label {
+            display: flex; align-items: center;
+            padding: 12px 16px;
+            background: #f8fafb;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            border: 2px solid transparent;
+        }
+        .options label:hover { background: #e3f2fd; border-color: #1a5276; }
+        .options input[type="radio"] {
+            width: 18px; height: 18px; margin-right: 12px;
+            accent-color: #1a5276; flex-shrink: 0;
+        }
+        .grid-input {
+            display: flex; align-items: center; gap: 10px;
+            margin-top: 10px;
+        }
+        .grid-input input[type="number"] {
+            width: 100px; padding: 10px; border: 2px solid #ddd;
+            border-radius: 6px; font-size: 16px; text-align: center;
+        }
+        .grid-input input[type="number"]:focus {
+            outline: none; border-color: #1a5276;
+        }
+        .grid-input label { font-size: 14px; color: #555; }
+        .feedback {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            display: none;
+        }
+        .feedback.correct {
+            background: #d4edda; border: 2px solid #27ae60; color: #155724;
+        }
+        .feedback.incorrect {
+            background: #f8d7da; border: 2px solid #e74c3c; color: #721c24;
+        }
+        /* Toggle button - hidden by default, shown after submit for wrong answers */
+        .toggle-details {
+            margin-top: 10px;
+            background: none;
+            border: none;
+            color: #1a5276;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 4px;
+            transition: all 0.2s;
+            display: none; /* Hidden until submit */
+            align-items: center;
+            gap: 6px;
+        }
+        .toggle-details.show { display: inline-flex; }
+        .toggle-details:hover { background: #e3f2fd; }
+        .toggle-details .arrow { font-size: 16px; transition: transform 0.2s; }
+        .toggle-details.expanded .arrow { transform: rotate(180deg); }
+        .details-box {
+            display: none;
+            margin-top: 12px;
+            padding: 16px;
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #495057;
+            line-height: 1.7;
+        }
+        .details-box.shown { display: block; animation: slideDown 0.3s ease; }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        .details-box h4 { margin-top: 0; margin-bottom: 10px; color: #1a5276; font-size: 15px; }
+        .details-box ol { margin-left: 20px; margin-bottom: 0; padding-left: 0; }
+        .details-box li { margin-bottom: 6px; }
+        .details-box .step-num { font-weight: bold; color: #1a5276; }
+        .details-box .formula { display: block; margin: 8px 0; font-size: 15px; text-align: center; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 14px 32px; background: #1a5276; color: white;
+            border: none; border-radius: 6px; cursor: pointer;
+            font-size: 16px; font-weight: 600; transition: all 0.2s;
+        }
+        .btn:hover:not(:disabled) { background: #154360; transform: translateY(-1px); box-shadow: 0 4px 8px rgba(26,82,118,0.3); }
+        .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; box-shadow: none; }
+        .btn-secondary { background: #95a5a6; margin-left: 10px; }
+        .btn-secondary:hover:not(:disabled) { background: #7f8c8d; }
+        .controls { text-align: center; margin-top: 30px; padding-top: 20px; border-top: 2px solid #ecf0f1; }
+        .progress-container {
+            margin-bottom: 25px;
+            width: 100%;
+        }
+        .progress-label {
+            display: flex; justify-content: space-between; font-size: 13px; color: #7f8c8d; margin-bottom: 6px;
+        }
+        .progress-bar {
+            height: 12px; background: #e0e0e0; border-radius: 6px;
+            overflow: hidden; border: 1px solid #ccc;
+        }
+        .progress-fill {
+            height: 100%; background: linear-gradient(90deg, #1a5276, #2ecc71);
+            transition: width 0.4s ease; width: 0%;
+            border-radius: 6px;
+        }
+        .result-card {
+            display: none; animation: fadeIn 0.6s ease;
+            margin-top: 30px; padding: 30px; border-radius: 10px;
+            text-align: center;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .result-card.passed { background: #d4edda; border: 3px solid #27ae60; color: #155724; }
+        .result-card.review { background: #fdeaea; border: 3px solid #e74c3c; color: #721c24; }
+        .score-big { font-size: 72px; font-weight: bold; margin: 10px 0; }
+        .score-label { font-size: 20px; margin-bottom: 20px; opacity: 0.9; }
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px; margin: 25px 0; text-align: left;
+        }
+        .stat-box {
+            background: white; padding: 16px; border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08); border: 1px solid #ecf0f1;
+        }
+        .stat-box .stat-value { font-size: 24px; font-weight: bold; color: #1a5276; }
+        .stat-box .stat-label { font-size: 13px; color: #7f8c8d; margin-top: 4px; }
+        .topic-breakdown {
+            display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+            margin-top: 20px;
+        }
+        .topic-item {
+            padding: 8px 14px; border-radius: 20px; font-size: 13px;
+            font-weight: 600; border: 2px solid;
+        }
+        .topic-item strong { display: block; font-size: 11px; opacity: 0.7; text-transform: uppercase; }
+        .footer {
+            background: #2c3e50; color: white; padding: 20px 30px;
+            text-align: center; font-size: 13px;
+        }
+        @media (max-width: 600px) {
+            .container { max-width: 100%; border-radius: 0; }
+            main { padding: 16px; }
+            .score-big { font-size: 48px; }
+            header { padding: 25px 20px; }
+            .q-points { margin-left: 0; margin-top: 8px; }
+            .q-header { justify-content: space-between; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>📐 TABE Math Levels 13-14 Practice Test</h1>
+        <p>Intermediate & Advanced Mathematics • 20 Questions • 40 Points</p>
+    </header>
+
+    <div class="instructions">
+        <strong>Instructions:</strong> This test covers all major TABE Levels 13-14 topics:
+        Algebra, Geometry, Functions, Trigonometry, and Statistics. Select your answer for each question.
+        For grid-in questions, enter your numeric answer. Click <strong>"Submit Test"</strong> when finished
+        to see your score, topic breakdown, and step-by-step explanations for incorrect answers.
+    </div>
+
+    <main>
+        <div class="progress-container">
+            <div class="progress-label">
+                <span>Progress</span>
+                <span id="progressText">0 / 20 answered</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="progressBar"></div></div>
+        </div>
+
+        <div class="section-header">📚 TABE Math Levels 13-14</div>
+
+        <!-- Q1: Linear Equation -->
+        <div class="question-card" data-qid="q1" data-topic="algebra">
+            <div class="q-header">
+                <span class="q-number">Q1</span>
+                <span class="topic-tag topic-algebra">Algebra</span>
+                <span class="q-points">2 pts</span>
+            </div>
+            <p class="question-text"><strong>Solve for x:</strong> 3x + 12 = 30</p>
+            <div class="options">
+                <label><input type="radio" name="q1" value="a"> x = 4</label>
+                <label><input type="radio" name="q1" value="b"> x = 6</label>
+                <label><input type="radio" name="q1" value="c"> x = 8</label>
+                <label><input type="radio" name="q1" value="d"> x = 10</label>
+            </div>
+            <div class="feedback correct" id="fb-q1">Correct! Subtract 12, then divide by 3: x = 6.</div>
+            <div class="feedback incorrect" id="fb-q1-wrong">Incorrect. The correct answer is x = 6.</div>
+            <button class="toggle-details" id="td-q1" onclick="toggleDetails('q1')">
+                <span class="arrow">▼</span><span class="btn-text"> Show step-by-step breakdown</span>
+            </button>
+            <div class="details-box" id="details-q1">
+                <h4>Step-by-step solution:</h4>
+                <ol>
+                    <li><span class="step-num">Step 1:</span> Start with the equation: 3x + 12 = 30</li>
+                    <li><span class="step-num">Step 2:</span> Subtract 12 from both sides: 3x = 30 − 12 = 18</li>
+                    <li><span class="step-num">Step 3:</span> Divide both sides by 3: x = 18 ÷ 3 = 6</li>
+                    <li><span class="step-num">Answer:</span> <strong>x = 6</strong></li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Q2: Quadratic Equation -->
+        <div class="question-card" data-qid="q2" data-topic="algebra">
+            <div class="q-header">
+                <span class="q-number">Q2</span>
+                <span class="topic-tag topic-algebra">Algebra</span>
+                <span class="q-points">2 pts</span>
+            </div>
+            <p class="question-text"><strong>Solve for x:</strong> x² − 5x + 6 = 0</p>
+            <div class="options">
+                <label><input type="radio" name="q2" value="a"> x = 1, x = 6</label>
+                <label><input type="radio" name="q2" value="b"> x = 2, x = 3</label>
+                <label><input type="radio" name="q2" value="c"> x = −2, x = −3</label>
+                <label><input type="radio" name="q2" value="d"> x = 0, x = 5</label>
+            </div>
+            <div class="feedback correct" id="fb-q2">Correct! Factor: (x−2)(x−3) = 0, so x = 2 or x = 3.</div>
+            <div class="feedback incorrect" id="fb-q2-wrong">Incorrect. The correct answer is x = 2, x = 3.</div>
+            <button class="toggle-details" id="td-q2" onclick="toggleDetails('q2')">
+                <span class="arrow">▼</span><span class="btn-text"> Show step-by-step breakdown</span>
+            </button>
+            <div class="details-box" id="details-q2">
+                <h4>Step-by-step solution:</h4>
+                <ol>
+                    <li><span class="step-num">Step 1:</span> We need two numbers that multiply to +6 and add to −5.</li>
+                    <li><span class="step-num">Step 2:</span> Those numbers are −2 and −3, since (−2)(−3) = 6 and (−2) + (−3) = −5.</li>
+                    <li><span class="step-num">Step 3:</span> Factor the quadratic: (x − 2)(x − 3) = 0</li>
+                    <li><span class="step-num">Step 4:</span> Set each factor to zero: x − 2 = 0 → x = 2, and x − 3 = 0 → x = 3.</li>
+                    <li><span class="step-num">Answer:</span> <strong>x = 2, x = 3</strong></li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Q3: System of Equations -->
+        <div class="question-card" data-qid="q3" data-topic="algebra">
+            <div class="q-header">
+                <span class="q-number">Q3</span>
+                <span class="topic-tag topic-algebra">Algebra</span>
+                <span class="q-points">2 pts</span>
+            </div>
+            <p class="question-text"><strong>Solve the system:</strong><br>
+                <span class="formula">x + y = 7</span><br>
+                <span class="formula">x − y = 3</span></p>
+            <div class="options">
+                <label><input type="radio" name="q3" value="a"> x = 5, y = 2</label>
+                <label><input type="radio" name="q3" value="b"> x = 4, y = 3</label>
+                <label><input type="radio" name="q3" value="c"> x = 3, y = 4</label>
+                <label><input type="radio" name="q3" value="d"> x = 6, y = 1</label>
+            </div>
+            <div class="feedback correct" id="fb-q3">Correct! Add equations: 2x = 10 → x = 5, then y = 2.</div>
+            <div class="feedback incorrect" id="fb-q3-wrong">Incorrect. The correct answer is x = 5, y = 2.</div>
+            <button class="toggle-details" id="td-q3" onclick="toggleDetails('q3')">
+                <span class="arrow">▼</span><span class="btn-text"> Show step-by-step breakdown</span>
+            </button>
+            <div class="details-box" id="details-q3">
+                <h4>Step-by-step solution:</h4>
+                <ol>
+                    <li><span class="step-num">Step 1:</span> Add the two equations to eliminate y:</li>
+                    <li><span class="step-num"></span> (x + y) + (x − y) = 7 + 3</li>
+                    <li><span class="step-num"></span> 2x = 10</li>
+                    <li><span class="step-num">Step 2:</span> Solve for x: x = 10 ÷ 2 = 5</li>
+                    <li><span class="step-num">Step 3:</span> Substitute x = 5 into the first equation: 5 + y = 7</li>
+                    <li><span class="step-num">Step 4:</span> Solve for y: y = 7 − 5 = 2</li>
+                    <li><span class="step-num">Answer:</span> <strong>x = 5, y = 2</strong></li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Q4: Rational Equation -->
+        <div class="question-card" data-qid="q4" data-topic="algebra">
+            <div class="q-header">
+                <span class="q-number">Q4</span>
+                <span class="topic-tag topic-algebra">Algebra</span>
+                <span class="q-points">2 pts</span>
+            </div>
+            <p class="question-text"><strong>Solve for x:</strong> (x² − 4) / (x − 2) = 0</p>
+            <div class="options">
+                <label><input type="radio" name="q4" value="a"> x = 2</label>
+                <label><input type="radio" name="q4" value="b"> x = −2</label>
+                <label><input type="radio" name="q4" value="c"> x = 2, x = −2</label>
+                <label><input type="radio" name="q4" value="d"> No solution</label>
+            </div>
+            <div class="feedback correct" id="fb-q4">Correct! x² − 4 = 0 → x = ±2, but x ≠ 2 (denominator), so x = −2.</div>
+            <div class="feedback incorrect" id="fb-q4-wrong">Incorrect. The correct answer is x = −2.</div>
+            <button class="toggle-details" id="td-q4" onclick="toggleDetails('q4')">
+                <span class="arrow">▼</span><span class="btn-text"> Show step-by-step breakdown</span>
+            </button>
+            <div class="details-box" id="details-q4">
+                <h4>Step-by-step solution:</h4>
+                <ol>
+                    <li><span class="step-num">Step 1:</span> A fraction equals zero only when its numerator is zero: x² − 4 = 0</li>
+                    <li><span class="step-num">Step 2:</span> Factor: (x − 2)(x + 2) = 0, so x = 2 or x = −2</li>
+                    <li><span class="step-num">Step 3:</span> Check the denominator: x − 2 cannot equal zero, so x ≠ 2</li>
+                    <li><span class="step-num">Step 4:</span> Therefore x = 2 is an extraneous solution.</li>
+                    <li><span class="step-num">Answer:</span> <strong>x = −2</strong></li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Q5: Exponential Equation -->
+        <div class="question-card" data-qid="q5" data-topic="algebra">
+            <div class="q-header">
+                <span class="q-number">Q5</span>
+                <span class="topic-tag topic-algebra">Algebra</span>
+                <span class="q-points">2 pts</span>
+            </div>
+            <p class="question-text"><strong>Solve for x:</strong> 2ˣ = 32</p>
+            <div class="options">
+                <label><input type="radio" name="q5" value="a"> x = 4</label>
+                <label><input type="radio" name="q5" value="b"> x = 5</label>
+                <label><input type="radio" name="q5" value="c"> x = 6</label>
+                <label><input type="radio" name="q5" value="d"> x = 8</label>
+            </div>
+            <div class="feedback correct" id="fb-q5">Correct! 2⁵ = 32, so x = 5.</div>
+            <div class="feedback incorrect" id="fb-q5-wrong">Incorrect. The correct answer is x = 5.</div>
+            <button class="toggle-details" id="td-q5" onclick="toggleDetails('q5')">
+                <span class="arrow">▼</span><span class="btn-text"> Show step-by-step breakdown</span>
+            </button>
+            <div class="details-box" id="details-q5">
+                <h4>Step-by-step solution:</h4>
+                <ol>
+                    <li><span class="step-num">Step 1:</span> Express both sides with the same base (base 2).</li>
+                    <li><span class="step-num">Step 2:</span> 2ˣ = 32, and 32 = 2⁵ (2 × 2 × 2 × 2 × 2 = 32)</li>
+                    <li><span class="step-num">Step 3:</span> So 2ˣ = 2⁵</li>
+                    <li><span class="step-num">Step 4:</span> Since bases are equal, exponents must be equal: x = 5</li>
+                    <li><span class="step-num">Answer:</span> <strong>x = 5</strong></li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Q6: Absolute Value -->
+        <div class="question-card" data-qid="q6" data-topic="algebra">
+            <div class="q-header">
+                <span class="q-number">Q6</span>
+                <span class="topic-tag topic-algebra">Algebra</span>
+                <span class="q-points">2 pts</span>
+            </div>
+            <p class="question-text"><strong>Solve for x:</strong> |2x − 5| = 9</p>
+            <div class="options">
+                <label><input type="radio" name="q6" value="a"> x = 7, x = −2</label>
+                <label><input type="radio" name="q6" value="b"> x = 5, x = −4</label>
+                <label><input type="radio" name="q6" value="c"> x = 2, x = 7</label>
+                <label><input type="radio" name="q6" value="d"> x = 3, x = −6</label>
+            </div>
+            <div class="feedback correct" id="fb-q6">Correct! 2x − 5 = 9 → x = 7, or 2x − 5 = −9 → x = −2.</div>
+            <div class="feedback incorrect" id="fb-q6-wrong">Incorrect. The correct answer is x = 7, x = −2.</div>
+            <button class="toggle-details" id="td-q6" onclick="toggleDetails('q6')">
+                <span class="arrow">▼</span><span class="btn-text"> Show step-by-step breakdown</span>
+            </button>
+            <div class="details-box" id="details-q6">
+                <h4>Step-by-step solution:</h4>
+                <ol>
+                    <li><span class="step-num">Step 1:</span> Set up two cases since the expression inside | | can be positive or negative.</li>
+                    <li><span class="step-num">Case 1:</span> 2x − 5 = 9 → 2x = 14 → x = 7</li>
+                    <li><span class="step-num">Case 2:</span> 2x − 5 = −9 → 2x = −4 → x = −2</li>
+                    <li><span class="step-num">Answer:</span> <strong>x = 7, x = −2</strong></li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Q7: Logarithm -->
+        <div class="question-card" data-qid="q7" data-topic="algebra">
+            <div class="q-header">
+                <span class="q-number">Q7</span>
+                <span class="topic-tag topic-algebra">Algebra</span>
+                <span class="q-points">2 pts</span>
+            </div>
+            <p class="question-text"><strong>Evaluate:</strong> log₃(27)</p>
+            <div class="options">
+                <label><input type="radio" name="q7" value="a"> 2</label>
+                <label><input type="radio" name="q7" value="b"> 3</label>
+                <label><input type="radio" name="q7" value="c"> 9</label>
+                <label><input type="radio" name="q7" value="d"> 27</label>
+            </div>
+            <div class="feedback correct" id="fb-q7">Correct! 3³ = 27, so log₃(27) = 3.</div>
+            <div class="feedback incorrect" id="fb-q7-wrong">Incorrect. The correct answer is 3.</div>
+            <button class="toggle-details" id="td-q7" onclick="toggleDetails('q7')">
+                <span class="arrow">▼</span><span class="btn-text"> Show step-by-step breakdown</span>
+            </button>
+            <div class="details-box" id="details-q7">
+                <h4>Step-by-step solution:</h4>
+                <ol>
+                    <li><span class="step-num">Step 1:</span> log₃(27) asks: "To what power must we raise 3 to get 27?"</li>
+                    <li><span class="step-num">Step 2:</span> 3¹ = 3, 3² = 9, 3³ = 27</li>
+                    <li><span class="step-num">Step 3:</span> Since 3³ = 27, the answer is 3.</li>
+                    <li><span class="step-num">Answer:</span> <strong>3</strong></li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Q8: Radical Equation -->
+        <div class="question-card" data-qid="q8" data-topic="algebra">
+            <div class="q-header">
+                <span class="q-number">Q8</span>
+                <span class="topic-tag topic-algebra">Algebra</span>
+                <span class="q-points">2 pts</span>
+            </div>
+            <p class="question-text"><strong>Solve for x:</strong> √(x + 7) = 3</p>
+            <div class="options">
+                <label><input type="radio" name="q8" value="a"> x = 2</label>
+                <label><input type="radio" name="q8" value="b"> x = −4</label>
+                <label><input type="radio" name="q8" value="c"> x = 9</label>
+                <label><input type="radio" name="q8" value="d"> x = 16</label>
+            </div>
+            <div class="feedback correct" id="fb-q8">Correct! Square both sides: x + 7 = 9 → x = 2.</div>
+            <div class="feedback incorrect" id="fb-q8-wrong">Incorrect. The correct answer is x = 2.</div>
+            <button class="toggle-details" id="td-q8" onclick="toggleDetails('q8')">
+                <span class="arrow">▼</span><span class="btn-text"> Show step-by-step breakdown</span>
+            </button>
+            <div class="details-box" id="details-q8">
+                <h4>Step-by-step solution:</h4>
+                <ol>
+                    <li><span class="step-num">Step 1:</span> Square both sides to remove the square root: (√(x + 7))² = 3²</li>
+                    <li><span class="step-num">Step 2:</span> x + 7 = 9</li>
+                    <li><span class="step-num">Step 3:</span> Subtract 7 from both sides: x = 9 − 7 = 2</li>
+                    <li><span class="step-num">Step 4:</span> Check: √(2 + 7) = √9 = 3 ✓</li>
+                    <li><span class="step-num">Answer:</span> <strong>x = 2</strong></li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Q9: Function Evaluation -->
+        <div class="question-card" data-qid="q9" data-topic="functions">
+            <div class="q-header">
+                <span class="q-number">Q9</span>
+                <span class="topic-tag topic-functions">Functions</span>
+                <span class="q-points">2 pts</span>
+            </div>
+            <p class="question-text"><strong>If f(x) = 3x − 4, find f(5).</strong></p>
+            <div class="options">
+                <label><input type="radio" name="q9" value="a"> 11</label>
+                <label><input type="radio" name="q9" value="b"> 15</label>
+                <label><input type="radio" name="q9" value="c"> 19</label>
+                <label><input type="radio" name="q9" value="d"> 9</label>
+            </div>
+            <div class="feedback correct" id="fb-q9">Correct! f(5) = 3(5) − 4 = 15 − 4 = 11.</div>
+            <div class="feedback incorrect" id="fb-q9-wrong">Incorrect. The correct answer is 11.</div>
+            <button class="toggle-details" id="td-q9" onclick="toggleDetails('q9')">
+                <span class="arrow">▼</span><span class="btn-text"> Show step-by-step breakdown</span>
+            </button>
+            <div class="details-box" id="details-q9">
+                <h4>Step-by-step solution:</h4>
+                <ol>
+                    <li><span class="step-num">Step 1:</span> Substitute x = 5 into the function: f(5) = 3(5) − 4</li>
+                    <li><span class="step-num">Step 2:</span> Multiply: 3 × 5 = 15</li>
+                    <li><span class="step-num">Step 3:</span> Subtract: 15 − 4 = 11</li>
+                    <li><span class="step-num">Answer:</span> <strong>11</strong></li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Q10: Domain -->
+        <div class="question-card" data-qid="q10" data-topic="functions">
+            <div class="q-header">
+                <span class="q-number">Q10</span>
+                <span class="topic-tag topic-functions">Functions</span>
+                <span class="q-points">2 pts</span>
+            </div>
+            <p class="question-text"><strong>Domain of f(x) = 1/(x − 5):</strong></p>
+            <div class="options">
+                <label><input type="radio" name="q10" value="a"> x ≠ 5</label>
+                <label><input type="radio" name="q10" value="b"> x ≠ −5</label>
+                <label><input type="radio" name="q10" value="c"> x > 5</label>
+                <label><input type="radio" name="q10" value="d"> x < 5</label>
+            </div>
+            <div class="feedback correct" id="fb-q10">Correct! Denominator cannot be zero: x − 5 ≠ 0 → x ≠ 5.</div>
+            <div class="feedback incorrect" id="fb-q10-wrong">Incorrect. The correct answer is x ≠ 5.</div>
+            <button class="toggle-details" id="td-q10" onclick="toggleDetails('q10')">
+                <span class="arrow">▼</span><span class="btn-text"> Show step-by-step breakdown</span>
+            </button>
+            <div class="details-box" id="details-q10">
+                <h4>Step-by-step solution:</h4>
+                <ol>
+                    <li><span class="step-num">Step 1:</span> The domain is all real numbers except where the function is undefined.</li>
+                    <li><span class="step-num">Step 2:</span> A fraction is undefined when its denominator equals zero.</li>
+                    <li><span class="step-num">Step 3:</span> Set denominator to zero: x − 5 = 0 → x = 5</li>
+                    <li><span class="step-num">Step 4:</span> Exclude x = 5 from the domain.</li>
+                    <li><span class="step-num">Answer:</span> <strong>x ≠ 5</strong> (all real numbers except 5)</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Q11: Geometry - Circle Area -->
+        <div class="question-card" data-qid="q11" data-topic="geometry">
+            <div class="q-header">
+                <span class="q-number">Q11</span>
+                <span class="topic-tag topic-geometry">Geometry</span>
+                <span class="q-points">2 pts</span>
+            </div>
+            <p class="question-text"><strong>Find the area of a circle with radius 6.</strong></p>
+            <div class="options">
+                <label><input type="radio" name="q11" value="a"> 12π</label>
+                <label><input type="radio" name="q11" value="b"> 24π</label>
+                <label><input type="radio" name="q11" value="c"> 36π</label>
+                <label><input type="radio" name="q11" value="d"> 48π</label>
+            </div>
+            <div class="feedback correct" id="fb-q11">Correct! A = πr² = π(6²) = 36π.</div>
+            <div class="feedback incorrect" id="fb-q11-wrong">Incorrect. The correct answer is 36π.</div>
+            <button class="toggle-details" id="td-q11" onclick="toggleDetails('q11')">
+                <span class="arrow">▼</span><span class="btn-text"> Show step-by-step breakdown</span>
+            </button>
+            <div class="details-box" id="details-q11">
+                <h4>Step-by-step solution:</h4>
+                <ol>
+                    <li><span class="step-num">Step 1:</span> Formula for area of a circle: A = πr²</li>
+                    <li><span class="step-num">Step 2:</span> Substitute r = 6: A = π(6²)</li>
+                    <li><span class="step-num">Step 3:</span> Square the radius: 6² = 36</li>
+                    <li><span class="step-num">Step 4:</span> A = 36π</li>
+                    <li><span class="step-num">Answer:</span> <strong>36π</strong></li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Q12: Geometry - Pythagorean -->
+        <div class="question-card" data-qid="q12" data-topic="geometry">
+            <div class="q-header">
+                <span class="q-number">Q12</span>
+                <span class="topic-tag topic-geometry">Geometry</span>
+                <span class="q-points">2 pts</span>
+            </div>
+            <p class="question-text"><strong>Right triangle legs are 5 and 12. Find the hypotenuse.</strong></p>
+            <div class="options">
+                <label><input type="radio" name="q12" value="a"> 10</label>
+                <label><input type="radio" name="q12" value="b"> 13</label>
+                <label><input type="radio" name="q12" value="c"> 17</label>
+                <label><input type="radio" name="q12" value="d"> 7</label>
+            </div>
+            <div class="feedback correct" id="fb-q12">Correct! c = √(5² + 12²) = √(25 + 144) = √169 = 13.</div>
+            <div class="feedback incorrect" id="fb-q12-wrong">Incorrect. The correct answer is 13.</div>
+            <button class="toggle-details" id="td-q12" onclick="toggleDetails('q12')">
+                <span class="arrow">▼</span><span class="btn-text"> Show step-by-step breakdown</span>
+            </button>
+            <div class="details-box" id="details-q12">
+                <h4>Step-by-step solution:</h4>
+                <ol>
+                    <li><span class="step-num">Step 1:</span> Pythagorean theorem: a² + b² = c²</li>
+                    <li><span class="step-num">Step 2:</span> Substitute legs: 5² + 12² = c²</li>
+                    <li><span class="step-num">Step 3:</span> Calculate squares: 25 + 144 = c²</li>
+                    <li><span class="step-num">Step 4:</span> Add: 169 = c²</li>
+                    <li><span class="step-num">Step 5:</span> Take square root: c = √169 = 13</li>
+                    <li><span class="step-num">Answer:</span> <strong>13</strong></li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Q13: Geometry - Cylinder Volume -->
+        <div class="question-card" data-qid="q13" data-topic="geometry">
+            <div class="q-header">
+                <span class="q-number">Q13</span>
+                <span class="topic-tag topic-geometry">Geometry</span>
+                <span class="q-points">2 pts</span>
+            </div>
+            <p class="question-text"><strong>Volume of cylinder: r = 3, h = 10. Enter coefficient of π.</strong></p>
+            <div class="grid-input">
+                <label>V = </label><input type="number" step="any" name="q13" id="ans-q13"> π
+            </div>
+            <div class="feedback correct" id="fb-q13">Correct! V = πr²h = π(3²)(10) = 90π. Enter: 90.</div>
+            <div class="feedback incorrect" id="fb-q13-wrong">Incorrect. The correct answer is 90.</div>
+            <button class="toggle-details" id="td-q13" onclick="toggleDetails('q13')">
+                <span class="arrow">▼</span><span class="btn-text"> Show step-by-step breakdown</span>
+            </button>
+            <div class="details-box" id="details-q13">
+                <h4>Step-by-step solution:</h4>
+                <ol>
+                    <li><span class="step-num">Step 1:</span> Formula for cylinder volume: V = πr²h</li>
+                    <li><span class="step-num">Step 2:</span> Substitute r = 3 and h = 10: V = π(3²)(10)</li>
+                    <li><span class="step-num">Step 3:</span> Square the radius: 3² = 9</li>
+                    <li><span class="step-num">Step 4:</span> Multiply: V = π × 9 × 10 = 90π</li>
+                    <li><span class="step-num">Answer:</span> <strong>90</strong> (coefficient of π)</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Q14: Trigonometry -->
+        <div class="question-card" data-qid="q14" data-topic="trig">
+            <div class="q-header">
+                <span class="q-number">Q14</span>
+                <span class="topic-tag topic-trig">Trigonometry</span>
+                <span class="q-points">2 pts</span>
+            </div>
+            <p class="question-text"><strong>sin(30°) = ?</strong></p>
+            <div class="options">
+                <label><input type="radio" name="q14" value="a"> 1/2</label>
+                <label><input type="radio" name="q14" value="b"> √2/2</label>
+                <label><input type="radio" name="q14" value="c"> √3/2</label>
+                <label><input type="radio" name="q14" value="d"> 1</label>
+            </div>
+            <div class="feedback correct" id="fb-q14">Correct! From the unit circle, sin(30°) = 1/2.</div>
+            <div class="feedback incorrect" id="fb-q14-wrong">Incorrect. The correct answer is 1/2.</div>
+            <button class="toggle-details" id="td-q14" onclick="toggleDetails('q14')">
+                <span class="arrow">▼</span><span class="btn-text"> Show step-by-step breakdown</span>
+            </button>
+            <div class="details-box" id="details-q14">
+                <h4>Step-by-step solution:</h4>
+                <ol>
+                    <li><span class="step-num">Step 1:</span> Recall the unit circle or special 30-60-90 triangle values.</li>
+                    <li><span class="step-num">Step 2:</span> In a 30-60-90 triangle, the side opposite 30° is half the hypotenuse.</li>
+                    <li><span class="step-num">Step 3:</span> sin(θ) = opposite / hypotenuse</li>
+                    <li><span class="step-num">Step 4:</span> sin(30°) = 1/2</li>
+                    <li><span class="step-num">Answer:</span> <strong>1/2</strong></li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Q15: Trig Identity -->
+        <div class="question-card" data-qid="q15" data-topic="trig">
+            <div class="q-header">
+                <span class="q-number">Q15</span>
+                <span class="topic-tag topic-trig">Trigonometry</span>
+                <span class="q-points">2 pts</span>
+            </div>
+            <p class="question-text"><strong>Simplify: sin²(θ) + cos²(θ)</strong></p>
+            <div class="options">
+                <label><input type="radio" name="q15" value="a"> 1</label>
+                <label><input type="radio" name="q15" value="b"> 0</label>
+                <label><input type="radio" name="q15" value="c"> sin²(θ)</label>
+                <label><input type="radio" name="q15" value="d"> cos²(θ)</label>
+            </div>
+            <div class="feedback correct" id="fb-q15">Correct! Pythagorean identity: sin²(θ) + cos²(θ) = 1.</div>
+            <div class="feedback incorrect" id="fb-q15-wrong">Incorrect. The correct answer is 1.</div>
+            <button class="toggle-details" id="td-q15" onclick="toggleDetails('q15')">
+                <span class="arrow">▼</span><span class="btn-text"> Show step-by-step breakdown</span>
+            </button>
+            <div class="details-box" id="details-q15">
+                <h4>Step-by-step solution:</h4>
+                <ol>
+                    <li><span class="step-num">Step 1:</span> This is the fundamental Pythagorean trigonometric identity.</li>
+                    <li><span class="step-num">Step 2:</span> It comes from the unit circle: for any angle θ, the point (cos θ, sin θ) lies on x² + y² = 1.</li>
+                    <li><span class="step-num">Step 3:</span> Therefore cos²(θ) + sin²(θ) = 1 for all values of θ.</li>
+                    <li><span class="step-num">Answer:</span> <strong>1</strong></li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Q16: Statistics - Mean -->
+        <div class="question-card" data-qid="q16" data-topic="stats">
+            <div class="q-header">
+                <span class="q-number">Q16</span>
+                <span class="topic-tag topic-stats">Statistics</span>
+                <span class="q-points">2 pts</span>
+            </div>
+            <p class="question-text"><strong>Find the mean of: 4, 8, 12, 16, 20</strong></p>
+            <div class="options">
+                <label><input type="radio" name="q16" value="a"> 10</label>
+                <label><input type="radio" name="q16" value="b"> 12</label>
+                <label><input type="radio" name="q16" value="c"> 14</label>
+                <label><input type="radio" name="q16" value="d"> 16</label>
+            </div>
+            <div class="feedback correct" id="fb-q16">Correct! Mean = (4+8+12+16+20)/5 = 60/5 = 12.</div>
+            <div class="feedback incorrect" id="fb-q16-wrong">Incorrect. The correct answer is 12.</div>
+            <button class="toggle-details" id="td-q16" onclick="toggleDetails('q16')">
+                <span class="arrow">▼</span><span class="btn-text"> Show step-by-step breakdown</span>
+            </button>
+            <div class="details-box" id="details-q16">
+                <h4>Step-by-step solution:</h4>
+                <ol>
+                    <li><span class="step-num">Step 1:</span> Add all the numbers: 4 + 8 + 12 + 16 + 20 = 60</li>
+                    <li><span class="step-num">Step 2:</span> Count how many numbers: 5 numbers</li>
+                    <li><span class="step-num">Step 3:</span> Divide the sum by the count: 60 ÷ 5 = 12</li>
+                    <li><span class="step-num">Answer:</span> <strong>12</strong></li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Q17: Statistics - Probability -->
+        <div class="question-card" data-qid="q17" data-topic="stats">
+            <div class="q-header">
+                <span class="q-number">Q17</span>
+                <span class="topic-tag topic-stats">Statistics</span>
+                <span class="q-points">2 pts</span>
+            </div>
+            <p class="question-text"><strong>Probability of rolling a 4 on a standard die:</strong></p>
+            <div class="options">
+                <label><input type="radio" name="q17" value="a"> 1/6</label>
+                <label><input type="radio" name="q17" value="b"> 1/4</label>
+                <label><input type="radio" name="q17" value="c"> 1/3</label>
+                <label><input type="radio" name="q17" value="d"> 1/2</label>
+            </div>
+            <div class="feedback correct" id="fb-q17">Correct! One favorable outcome out of 6 possible outcomes = 1/6.</div>
+            <div class="feedback incorrect" id="fb-q17-wrong">Incorrect. The correct answer is 1/6.</div>
+            <button class="toggle-details" id="td-q17" onclick="toggleDetails('q17')">
+                <span class="arrow">▼</span><span class="btn-text"> Show step-by-step breakdown</span>
+            </button>
+            <div class="details-box" id="details-q17">
+                <h4>Step-by-step solution:</h4>
+                <ol>
+                    <li><span class="step-num">Step 1:</span> A standard die has 6 faces: {1, 2, 3, 4, 5, 6}</li>
+                    <li><span class="step-num">Step 2:</span> Favorable outcomes (rolling a 4): 1 outcome</li>
+                    <li><span class="step-num">Step 3:</span> Total possible outcomes: 6</li>
+                    <li><span class="step-num">Step 4:</span> Probability = favorable / total = 1/6</li>
+                    <li><span class="step-num">Answer:</span> <strong>1/6</strong></li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Q18: Inequality -->
+        <div class="question-card" data-qid="q18" data-topic="algebra">
+            <div class="q-header">
+                <span class="q-number">Q18</span>
+                <span class="topic-tag topic-algebra">Algebra</span>
+                <span class="q-points">2 pts</span>
+            </div>
+            <p class="question-text"><strong>Solve for x:</strong> 4x − 7 > 9</p>
+            <div class="options">
+                <label><input type="radio" name="q18" value="a"> x > 4</label>
+                <label><input type="radio" name="q18" value="b"> x > 3</label>
+                <label><input type="radio" name="q18" value="c"> x < 4</label>
+                <label><input type="radio" name="q18" value="d"> x > 5</label>
+            </div>
+            <div class="feedback correct" id="fb-q18">Correct! 4x > 16 → x > 4.</div>
+            <div class="feedback incorrect" id="fb-q18-wrong">Incorrect. The correct answer is x > 4.</div>
+            <button class="toggle-details" id="td-q18" onclick="toggleDetails('q18')">
+                <span class="arrow">▼</span><span class="btn-text"> Show step-by-step breakdown</span>
+            </button>
+            <div class="details-box" id="details-q18">
+                <h4>Step-by-step solution:</h4>
+                <ol>
+                    <li><span class="step-num">Step 1:</span> Add 7 to both sides: 4x > 9 + 7</li>
+                    <li><span class="step-num">Step 2:</span> 4x > 16</li>
+                    <li><span class="step-num">Step 3:</span> Divide both sides by 4 (positive, so inequality sign stays): x > 16 ÷ 4</li>
+                    <li><span class="step-num">Step 4:</span> x > 4</li>
+                    <li><span class="step-num">Answer:</span> <strong>x > 4</strong></li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Q19: Factoring -->
+        <div class="question-card" data-qid="q19" data-topic="algebra">
+            <div class="q-header">
+                <span class="q-number">Q19</span>
+                <span class="topic-tag topic-algebra">Algebra</span>
+                <span class="q-points">2 pts</span>
+            </div>
+            <p class="question-text"><strong>Factor:</strong> x² − 16</p>
+            <div class="options">
+                <label><input type="radio" name="q19" value="a"> (x−4)(x+4)</label>
+                <label><input type="radio" name="q19" value="b"> (x−4)²</label>
+                <label><input type="radio" name="q19" value="c"> (x+4)²</label>
+                <label><input type="radio" name="q19" value="d"> (x−8)(x+2)</label>
+            </div>
+            <div class="feedback correct" id="fb-q19">Correct! Difference of squares: x² − 4² = (x−4)(x+4).</div>
+            <div class="feedback incorrect" id="fb-q19-wrong">Incorrect. The correct answer is (x−4)(x+4).</div>
+            <button class="toggle-details" id="td-q19" onclick="toggleDetails('q19')">
+                <span class="arrow">▼</span><span class="btn-text"> Show step-by-step breakdown</span>
+            </button>
+            <div class="details-box" id="details-q19">
+                <h4>Step-by-step solution:</h4>
+                <ol>
+                    <li><span class="step-num">Step 1:</span> Recognize this as a difference of two squares: a² − b²</li>
+                    <li><span class="step-num">Step 2:</span> x² − 16 = x² − 4²</li>
+                    <li><span class="step-num">Step 3:</span> Apply formula: a² − b² = (a − b)(a + b)</li>
+                    <li><span class="step-num">Step 4:</span> Here a = x and b = 4, so: (x − 4)(x + 4)</li>
+                    <li><span class="step-num">Answer:</span> <strong>(x−4)(x+4)</strong></li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Q20: Grid-In Linear -->
+        <div class="question-card" data-qid="q20" data-topic="algebra">
+            <div class="q-header">
+                <span class="q-number">Q20</span>
+                <span class="topic-tag topic-algebra">Algebra</span>
+                <span class="q-points">2 pts</span>
+            </div>
+            <p class="question-text"><strong>Solve for x: 5x + 15 = 50. Enter x.</strong></p>
+            <div class="grid-input">
+                <label>x = </label><input type="number" step="any" name="q20" id="ans-q20">
+            </div>
+            <div class="feedback correct" id="fb-q20">Correct! 5x = 35 → x = 7.</div>
+            <div class="feedback incorrect" id="fb-q20-wrong">Incorrect. The correct answer is 7.</div>
+            <button class="toggle-details" id="td-q20" onclick="toggleDetails('q20')">
+                <span class="arrow">▼</span><span class="btn-text"> Show step-by-step breakdown</span>
+            </button>
+            <div class="details-box" id="details-q20">
+                <h4>Step-by-step solution:</h4>
+                <ol>
+                    <li><span class="step-num">Step 1:</span> Subtract 15 from both sides: 5x = 50 − 15</li>
+                    <li><span class="step-num">Step 2:</span> 5x = 35</li>
+                    <li><span class="step-num">Step 3:</span> Divide both sides by 5: x = 35 ÷ 5</li>
+                    <li><span class="step-num">Step 4:</span> x = 7</li>
+                    <li><span class="step-num">Answer:</span> <strong>7</strong></li>
+                </ol>
+            </div>
+        </div>
+
+    </main>
+
+    <div class="controls">
+        <button class="btn" id="submitBtn">Submit Test</button>
+        <button class="btn btn-secondary" id="resetBtn">Reset Test</button>
+    </div>
+
+    <div class="result-card" id="resultCard">
+        <div class="score-label" id="scoreLabel"></div>
+        <div class="score-big" id="scoreDisplay">0%</div>
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-value" id="correctCount">0</div>
+                <div class="stat-label">Correct Answers</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="wrongCount">0</div>
+                <div class="stat-label">Incorrect Answers</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="blankCount">0</div>
+                <div class="stat-label">Unanswered</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="totalPoints">0 / 40</div>
+                <div class="stat-label">Total Points</div>
+            </div>
+        </div>
+        <div class="topic-breakdown" id="topicBreakdown"></div>
+        <div class="review-link">
+            <button class="btn btn-secondary" onclick="location.reload()">Take Test Again</button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        TABE Math Levels 13-14 Practice Test • For educational use • Good luck on your exam!
+    </footer>
+</div>
+
+<script>
+    const totalQuestions = 20;
+    const pointsPerQuestion = 2;
+
+    const answers = {
+        q1: 'b', q2: 'b', q3: 'a', q4: 'b', q5: 'b',
+        q6: 'a', q7: 'b', q8: 'a', q9: 'a', q10: 'a',
+        q11: 'c', q12: 'b', q13: '90', q14: 'a', q15: 'a',
+        q16: 'b', q17: 'a', q18: 'a', q19: 'a', q20: '7'
+    };
+
+    const gridQuestions = ['q13', 'q20'];
+
+    function isQuestionAnswered(qid) {
+        // Grid-in questions use number inputs, not radio buttons
+        if (gridQuestions.includes(qid)) {
+            const input = document.getElementById('ans-' + qid);
+            return input && input.value.trim() !== '';
+        }
+        // Multiple choice questions use radio buttons
+        const radios = document.getElementsByName(qid);
+        for (let r of radios) { if (r.checked) return true; }
+        return false;
+    }
+
+    function updateProgress() {
+        let answered = 0;
+        for (let i = 1; i <= totalQuestions; i++) {
+            if (isQuestionAnswered('q' + i)) answered++;
+        }
+        const pct = Math.round((answered / totalQuestions) * 100);
+        document.getElementById('progressBar').style.width = Math.min(pct, 100) + '%';
+        document.getElementById('progressText').textContent = answered + ' / ' + totalQuestions + ' answered';
+    }
+
+    // Listen to events on all answer inputs
+    document.querySelectorAll('input[type="radio"]').forEach(radio => {
+        radio.addEventListener('change', updateProgress);
+    });
+    document.querySelectorAll('input[type="number"]').forEach(input => {
+        input.addEventListener('input', updateProgress);
+        input.addEventListener('change', updateProgress);
+    });
+
+    // Initialize progress on load
+    updateProgress();
+
+    function setToggleState(qid, expanded) {
+        const detailsBox = document.getElementById('details-' + qid);
+        const toggleBtn = document.getElementById('td-' + qid);
+        const arrow = toggleBtn.querySelector('.arrow');
+        const btnText = toggleBtn.querySelector('.btn-text');
+        if (expanded) {
+            detailsBox.classList.add('shown');
+            toggleBtn.classList.add('expanded');
+            if (arrow) arrow.textContent = '▲';
+            if (btnText) btnText.textContent = ' Hide step-by-step breakdown';
+        } else {
+            detailsBox.classList.remove('shown');
+            toggleBtn.classList.remove('expanded');
+            if (arrow) arrow.textContent = '▼';
+            if (btnText) btnText.textContent = ' Show step-by-step breakdown';
+        }
+    }
+
+    document.getElementById('submitBtn').addEventListener('click', function() {
+        let correct = 0, wrong = 0, blank = 0;
+        const topicStats = {};
+
+        document.querySelectorAll('.feedback').forEach(fb => fb.style.display = 'none');
+        document.querySelectorAll('.details-box').forEach(db => db.classList.remove('shown'));
+        document.querySelectorAll('.toggle-details').forEach(td => {
+            td.classList.remove('show', 'expanded');
+            const arrow = td.querySelector('.arrow');
+            const btnText = td.querySelector('.btn-text');
+            if (arrow) arrow.textContent = '▼';
+            if (btnText) btnText.textContent = ' Show step-by-step breakdown';
+        });
+
+        for (let i = 1; i <= totalQuestions; i++) {
+            const qid = 'q' + i;
+            const card = document.querySelector('[data-qid="' + qid + '"]');
+            const topic = card.getAttribute('data-topic');
+            if (!topicStats[topic]) topicStats[topic] = { correct: 0, total: 0 };
+            topicStats[topic].total++;
+
+            const correctAns = answers[qid];
+            let userAns = null;
+            let isCorrect = false;
+
+            if (gridQuestions.includes(qid)) {
+                const gridInput = document.getElementById('ans-' + qid);
+                userAns = gridInput.value.trim();
+                if (userAns === '') { blank++; showFeedback(qid, false, 'No answer entered.'); continue; }
+                const numAns = parseFloat(userAns);
+                isCorrect = Math.abs(numAns - parseFloat(correctAns)) < 0.01;
+            } else {
+                const radios = document.getElementsByName(qid);
+                let selected = null;
+                for (let r of radios) { if (r.checked) selected = r.value; }
+                userAns = selected;
+                if (selected === null) { blank++; showFeedback(qid, false, 'No answer selected.'); continue; }
+                isCorrect = (selected === correctAns);
+            }
+
+            if (isCorrect) {
+                correct++;
+                topicStats[topic].correct++;
+                showFeedback(qid, true, '');
+            } else {
+                wrong++;
+                showFeedback(qid, false, '');
+                // Show and auto-expand details box ONLY for wrong answers after submit
+                const toggleBtn = document.getElementById('td-' + qid);
+                if (toggleBtn) {
+                    toggleBtn.classList.add('show');
+                    setToggleState(qid, true);
+                }
+            }
+        }
+
+        const totalPoints = correct * pointsPerQuestion;
+        const maxPoints = totalQuestions * pointsPerQuestion;
+        const pct = Math.round((totalPoints / maxPoints) * 100);
+
+        document.getElementById('scoreDisplay').textContent = pct + '%';
+        document.getElementById('correctCount').textContent = correct;
+        document.getElementById('wrongCount').textContent = wrong;
+        document.getElementById('blankCount').textContent = blank;
+        document.getElementById('totalPoints').textContent = totalPoints + ' / ' + maxPoints;
+
+        const resultCard = document.getElementById('resultCard');
+        const scoreLabel = document.getElementById('scoreLabel');
+        if (pct >= 70) {
+            resultCard.className = 'result-card passed';
+            scoreLabel.textContent = 'Great job! You passed!';
+        } else {
+            resultCard.className = 'result-card review';
+            scoreLabel.textContent = 'Keep studying — review the topics below.';
+        }
+        resultCard.style.display = 'block';
+
+        const breakdown = document.getElementById('topicBreakdown');
+        breakdown.innerHTML = '';
+        const topicNames = { algebra: 'Algebra & Equations', geometry: 'Geometry', functions: 'Functions', trig: 'Trigonometry', stats: 'Statistics' };
+        const topicColors = { algebra: '#2e7d32', geometry: '#1565c0', functions: '#ef6c00', trig: '#c2185b', stats: '#7b1fa2' };
+        for (const [topic, stats] of Object.entries(topicStats)) {
+            const topicPct = Math.round((stats.correct / stats.total) * 100);
+            const item = document.createElement('div');
+            item.className = 'topic-item';
+            item.style.borderColor = topicColors[topic];
+            item.style.color = topicColors[topic];
+            item.innerHTML = '<strong>' + topicNames[topic] + '</strong>' + stats.correct + '/' + stats.total + ' (' + topicPct + '%)';
+            breakdown.appendChild(item);
+        }
+
+        resultCard.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    function toggleDetails(qid) {
+        const detailsBox = document.getElementById('details-' + qid);
+        const isExpanded = detailsBox.classList.contains('shown');
+        setToggleState(qid, !isExpanded);
+    }
+
+    function showFeedback(qid, isCorrect, customMsg) {
+        const suffix = isCorrect ? '' : '-wrong';
+        const fb = document.getElementById('fb-' + qid + suffix);
+        if (fb) {
+            fb.style.display = 'block';
+            if (customMsg) fb.textContent = customMsg;
+        }
+    }
+
+    document.getElementById('resetBtn').addEventListener('click', function() {
+        if (!confirm('Reset all answers?')) return;
+        document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+        document.querySelectorAll('input[type="number"]').forEach(i => i.value = '');
+        document.querySelectorAll('.feedback').forEach(f => f.style.display = 'none');
+        document.querySelectorAll('.details-box').forEach(db => db.classList.remove('shown'));
+        document.querySelectorAll('.toggle-details').forEach(td => {
+            td.classList.remove('show', 'expanded');
+            const arrow = td.querySelector('.arrow');
+            const btnText = td.querySelector('.btn-text');
+            if (arrow) arrow.textContent = '▼';
+            if (btnText) btnText.textContent = ' Show step-by-step breakdown';
+        });
+        document.getElementById('resultCard').style.display = 'none';
+        document.getElementById('progressBar').style.width = '0%';
+        document.getElementById('progressText').textContent = '0 / 20 answered';
+        window.scrollTo(0, 0);
+    });
+</script>
+</body>
+</html>
